@@ -1,0 +1,46 @@
+from pydantic_settings import BaseSettings
+from functools import lru_cache
+
+
+class Settings(BaseSettings):
+    # LLM
+    anthropic_api_key: str = ""
+    openai_api_key: str = ""
+
+    # Database
+    database_url: str = "postgresql+asyncpg://agriagent:agriagent@localhost:5432/agriagent"
+    postgres_user: str = "agriagent"
+    postgres_password: str = "agriagent"
+    postgres_db: str = "agriagent"
+
+    # ChromaDB
+    chroma_host: str = "localhost"
+    chroma_port: int = 8001
+    chroma_collection: str = "agri_knowledge"
+
+    # Weather
+    openweather_api_key: str = ""
+    openweather_base_url: str = "https://api.openweathermap.org/data/2.5"
+
+    # Market
+    agmarknet_base_url: str = "https://agmarknet.gov.in"
+    data_gov_api_key: str = ""
+
+    # App
+    app_env: str = "development"
+    secret_key: str = "dev-secret-key-change-in-production"
+    cors_origins: str = "http://localhost:3000"
+    log_level: str = "INFO"
+
+    class Config:
+        env_file = ".env"
+        case_sensitive = False
+
+    @property
+    def cors_origins_list(self) -> list[str]:
+        return [o.strip() for o in self.cors_origins.split(",")]
+
+
+@lru_cache()
+def get_settings() -> Settings:
+    return Settings()

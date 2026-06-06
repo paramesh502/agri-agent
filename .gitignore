@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.env
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Node
+node_modules/
+.next/
+.env.local
+.env.production
+npm-debug.log*
+
+# Data
+backend/data/pdfs/*.pdf
+backend/data/embeddings/
+
+# Docker
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Models
+*.pt
+*.bin
+*.safetensors
