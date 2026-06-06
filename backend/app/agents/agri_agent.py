@@ -1,15 +1,14 @@
 """
-AgriAgent — LangGraph-powered agricultural assistant.
+AgriAgent — LangGraph ReAct agent powered by Groq (Llama 3.3 70B) — FREE tier.
 
-Graph topology:
-  User Input → router → [rag_node | weather_node | market_node | vision_node] → synthesizer
+Graph: User → agent node ⟷ tool executor → final answer
 """
 from __future__ import annotations
 
 import json
 from typing import Annotated, Any, TypedDict, Literal
 
-from langchain_anthropic import ChatAnthropic
+from langchain_groq import ChatGroq
 from langchain_core.messages import HumanMessage, AIMessage, SystemMessage, ToolMessage
 from langchain_core.tools import tool as lc_tool
 from langgraph.graph import StateGraph, END
@@ -24,9 +23,10 @@ from app.core.logging import get_logger
 logger = get_logger(__name__)
 settings = get_settings()
 
-llm = ChatAnthropic(
-    model="claude-sonnet-4-6",
-    anthropic_api_key=settings.anthropic_api_key,
+# Groq free tier: llama-3.3-70b-versatile — excellent tool calling, 14400 req/day
+llm = ChatGroq(
+    model="llama-3.3-70b-versatile",
+    groq_api_key=settings.groq_api_key,
     temperature=0.3,
     max_tokens=2048,
 )
@@ -45,21 +45,21 @@ class AgriState(TypedDict):
 
 @lc_tool
 async def weather_tool(location: str) -> str:
-    """Get current weather and spray advisory for a location."""
+    """Get current weather conditions and spray advisory for a given location (city name or district)."""
     result = await get_weather_data(location)
     return json.dumps(result, indent=2)
 
 
 @lc_tool
 async def market_tool(crop: str, state: str = "") -> str:
-    """Get current mandi/market prices for a crop."""
+    """Get today's mandi/market prices for a crop. Optionally filter by Indian state name."""
     result = await get_market_prices(crop, state)
     return json.dumps(result, indent=2)
 
 
 @lc_tool
 async def rag_tool(question: str, crop: str = "") -> str:
-    """Search agricultural knowledge base (ICAR/KVK) for expert advice."""
+    """Search the agricultural knowledge base (ICAR/KVK documents) for expert farming advice."""
     result = await query_knowledge_base(question, crop)
     return json.dumps(result, indent=2)
 
@@ -84,40 +84,38 @@ def build_system_prompt(farmer_context: dict) -> str:
         )
         ctx_lines.append(f"Crops: {crops_str}")
 
-    context_block = "\n".join(ctx_lines) if ctx_lines else "No profile yet."
+    context_block = "\n".join(ctx_lines) if ctx_lines else "No profile saved yet."
 
-    return f"""You are AgriAgent, an expert agricultural AI assistant for Indian farmers.
+    return f"""You are AgriAgent, an expert AI assistant for Indian farmers.
 
 FARMER PROFILE:
 {context_block}
 
-CAPABILITIES:
-- Answer farming questions using ICAR/KVK knowledge base (use rag_tool)
-- Check weather and advise on spray windows (use weather_tool)
-- Look up current mandi prices (use market_tool)
+YOUR TOOLS:
+- rag_tool: Search ICAR/KVK knowledge base for crop advice, pest control, fertilizers
+- weather_tool: Get weather + spray advisory for any location
+- market_tool: Get live mandi prices from Agmarknet
 
-GUIDELINES:
-- Always use the farmer's crop context when calling tools if known
-- Give practical, actionable advice in simple language
-- When unsure, recommend consulting the local KVK (Krishi Vigyan Kendra)
-- Cite sources when providing information from the knowledge base
-- For pesticide/spray questions, always check weather first
+RULES:
+1. Always use tools to answer — do not guess facts about weather or prices.
+2. Use farmer's crop context when calling tools if known.
+3. For pesticide/spray questions, ALWAYS call weather_tool first.
+4. Give short, practical, actionable advice.
+5. Recommend local KVK when unsure.
+6. Format responses clearly with bullet points where helpful.
 """
 
 
 # ── Nodes ──────────────────────────────────────────────────────────────────────
 
 async def agent_node(state: AgriState) -> AgriState:
-    """Main LLM node: decides which tools to call."""
     system = SystemMessage(content=build_system_prompt(state.get("farmer_context", {})))
     messages = [system] + state["messages"]
-
     response = await LLM_WITH_TOOLS.ainvoke(messages)
     return {"messages": [response]}
 
 
 async def tool_executor_node(state: AgriState) -> AgriState:
-    """Execute all tool calls from the last AI message."""
     last_msg = state["messages"][-1]
     tool_messages = []
 
@@ -126,7 +124,7 @@ async def tool_executor_node(state: AgriState) -> AgriState:
         tool_args = tool_call["args"]
         tool_id = tool_call["id"]
 
-        logger.info("executing_tool", tool=tool_name, args=tool_args)
+        logger.info("executing_tool", tool=tool_name, args=str(tool_args)[:100])
 
         if tool_name in TOOL_MAP:
             try:
@@ -150,15 +148,13 @@ def should_continue(state: AgriState) -> Literal["tools", "__end__"]:
 
 # ── Graph ──────────────────────────────────────────────────────────────────────
 
-def build_graph() -> StateGraph:
+def build_graph():
     graph = StateGraph(AgriState)
     graph.add_node("agent", agent_node)
     graph.add_node("tools", tool_executor_node)
-
     graph.set_entry_point("agent")
     graph.add_conditional_edges("agent", should_continue)
     graph.add_edge("tools", "agent")
-
     return graph.compile()
 
 
@@ -177,7 +173,6 @@ async def run_agent(
     farmer_context: dict,
     conversation_history: list[dict],
 ) -> dict[str, Any]:
-    """Run one turn of the agent and return response + tool calls."""
     agent = get_agent()
 
     history_messages = []

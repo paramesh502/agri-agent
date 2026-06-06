@@ -3,9 +3,9 @@ from functools import lru_cache
 
 
 class Settings(BaseSettings):
-    # LLM
-    anthropic_api_key: str = ""
-    openai_api_key: str = ""
+    # LLM — free tier
+    groq_api_key: str = ""         # console.groq.com — Llama 3.3 70B, free
+    gemini_api_key: str = ""       # aistudio.google.com — vision, free
 
     # Database
     database_url: str = "postgresql+asyncpg://agriagent:agriagent@localhost:5432/agriagent"
@@ -18,12 +18,11 @@ class Settings(BaseSettings):
     chroma_port: int = 8001
     chroma_collection: str = "agri_knowledge"
 
-    # Weather
+    # Weather (free tier)
     openweather_api_key: str = ""
     openweather_base_url: str = "https://api.openweathermap.org/data/2.5"
 
-    # Market
-    agmarknet_base_url: str = "https://agmarknet.gov.in"
+    # Market (free)
     data_gov_api_key: str = ""
 
     # App

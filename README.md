@@ -1,6 +1,6 @@
 # AgriAgent — Agentic AI Copilot for Farmers
 
-An end-to-end Agentic AI system that helps Indian farmers with crop advice, disease detection, weather-based spray decisions, and live market prices.
+An end-to-end Agentic AI system that helps Indian farmers with crop advice, disease detection, weather-based spray decisions, and live market prices. **100% free to run.**
 
 ```
 Frontend (Next.js 14)
@@ -15,21 +15,34 @@ LangGraph ReAct Agent
    ▼    ▼    ▼          ▼
   RAG  Weather  Market  Vision
   Tool   Tool    Tool   Tool
-   │
-ChromaDB (BGE embeddings)
+   │                      │
+ChromaDB              Gemini Flash
+(BGE embeddings)       (free vision)
 ```
+
+## Free Stack
+
+| Component | Service | Free Tier |
+|---|---|---|
+| LLM + Tool Calling | **Groq** — Llama 3.3 70B | 14,400 req/day |
+| Vision / Disease Detection | **Google Gemini 1.5 Flash** | 1,500 req/day |
+| RAG Embeddings | **BGE-large** (local, sentence-transformers) | Unlimited |
+| Weather + Spray Advisory | **OpenWeather** free tier | 1,000 calls/day |
+| Market Prices | **Agmarknet / data.gov.in** | Unlimited |
+| Vector DB | **ChromaDB** (local Docker) | Unlimited |
+| Database | **PostgreSQL** (local Docker) | Unlimited |
 
 ## Features
 
 | Feature | Technology |
 |---|---|
 | Crop Q&A | RAG over ICAR/KVK PDFs · ChromaDB · BGE-large · BM25 hybrid · FlashRank reranker |
-| Disease Detection | Claude claude-sonnet-4-6 multimodal vision API |
+| Disease Detection | Gemini 1.5 Flash multimodal vision (free) |
 | Weather + Spray Advisory | OpenWeather API · autonomous tool calling |
 | Market Prices | Agmarknet / data.gov.in real-time API |
 | Farmer Memory | PostgreSQL · NLP profile extraction · conversation history |
 | Agent Orchestration | LangGraph ReAct (tool-calling loop) |
-| Frontend | Next.js 14 · TailwindCSS · streaming chat UI |
+| Frontend | Next.js 14 · TailwindCSS · chat UI with disease cards |
 | Deployment | Docker Compose · async FastAPI |
 
 ## Quickstart
@@ -40,14 +53,15 @@ ChromaDB (BGE embeddings)
 git clone <repo>
 cd agri-agent
 cp backend/.env.example backend/.env
-# Edit backend/.env — add your API keys
+# Edit backend/.env — add your 3 free API keys
 ```
 
-Required keys in `backend/.env`:
+Required keys in `backend/.env` — **all free**:
 ```
-ANTHROPIC_API_KEY=sk-ant-...        # claude.ai
-OPENWEATHER_API_KEY=...             # openweathermap.org (free tier)
-DATA_GOV_API_KEY=...                # data.gov.in (free, register at api.data.gov.in)
+GROQ_API_KEY=gsk_...         # console.groq.com — sign up, get key instantly
+GEMINI_API_KEY=AIza...       # aistudio.google.com → Get API Key
+OPENWEATHER_API_KEY=...      # openweathermap.org → free tier
+DATA_GOV_API_KEY=...         # data.gov.in → register free
 ```
 
 ### 2. Install dependencies
@@ -152,9 +166,9 @@ All four services start: `postgres`, `chromadb`, `backend`, `frontend`.
 ## Resume Bullet Points
 
 > **AgriAgent — Agentic AI Copilot for Farmers**
-> - Built multi-agent agricultural assistant using LangGraph (ReAct), FastAPI, and Claude claude-sonnet-4-6.
-> - Implemented hybrid RAG (dense + BM25 + cross-encoder reranking) over ICAR/KVK knowledge base with ChromaDB and BGE-large embeddings.
-> - Integrated weather (OpenWeather) and market-price (Agmarknet) tools for autonomous decision support.
-> - Added multimodal crop disease diagnosis using Claude's vision API on PlantVillage-style inputs.
-> - Developed persistent farmer memory with NLP-based profile extraction stored in PostgreSQL.
-> - Deployed full stack with Docker Compose: async FastAPI backend + Next.js 14 frontend.
+> - Built multi-agent agricultural assistant using LangGraph (ReAct), FastAPI, and Groq-hosted Llama 3.3 70B.
+> - Implemented hybrid RAG (dense BGE-large + BM25 + FlashRank cross-encoder reranking) over ICAR/KVK PDFs with ChromaDB.
+> - Integrated weather (OpenWeather) and market-price (Agmarknet) tools for autonomous decision support via tool calling.
+> - Added multimodal crop disease diagnosis using Google Gemini 1.5 Flash vision API.
+> - Developed persistent farmer memory with NLP-based profile extraction and conversation history in PostgreSQL.
+> - Deployed full stack with Docker Compose: async FastAPI backend + Next.js 14 + TailwindCSS frontend.
