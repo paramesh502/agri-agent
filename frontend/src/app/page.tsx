@@ -72,15 +72,13 @@ export default function HomePage() {
       };
       setMessages((prev) => [...prev, aiMsg]);
       if (data.farmer_context) setFarmerContext(data.farmer_context);
-    } catch (err) {
+    } catch (err: any) {
+      const msg = err?.message?.includes("429") || err?.message?.includes("quota")
+        ? "Gemini API rate limit reached. Please wait 1 minute and try again (free tier: 15 requests/min)."
+        : "Sorry, I encountered an error. Please try again.";
       setMessages((prev) => [
         ...prev,
-        {
-          id: uuidv4(),
-          role: "assistant",
-          content: "Sorry, I encountered an error. Please try again.",
-          timestamp: new Date(),
-        },
+        { id: uuidv4(), role: "assistant", content: msg, timestamp: new Date() },
       ]);
     } finally {
       setLoading(false);

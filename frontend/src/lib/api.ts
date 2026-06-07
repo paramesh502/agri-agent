@@ -6,7 +6,11 @@ export async function sendMessage(sessionId: string, message: string) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ session_id: sessionId, message }),
   });
-  if (!res.ok) throw new Error(await res.text());
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    const detail = body?.detail || res.statusText;
+    throw new Error(`${res.status}: ${detail}`);
+  }
   return res.json();
 }
 

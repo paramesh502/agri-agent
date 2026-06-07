@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.db.database import get_db
@@ -40,7 +40,16 @@ async def chat(req: ChatRequest, db: AsyncSession = Depends(get_db)):
     await save_message(req.session_id, "user", req.message, db)
 
     # Run LangGraph agent
-    result = await run_agent(req.message, farmer_context, history)
+    try:
+        result = await run_agent(req.message, farmer_context, history)
+    except Exception as e:
+        err = str(e)
+        if "RESOURCE_EXHAUSTED" in err or "429" in err:
+            raise HTTPException(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                detail="Gemini API quota exceeded. Please wait a minute and try again, or wait until midnight UTC for the daily quota to reset.",
+            )
+        raise HTTPException(status_code=500, detail=f"Agent error: {err[:200]}")
 
     # Save assistant response
     await save_message(
