@@ -9,8 +9,8 @@ from app.core.logging import get_logger
 logger = get_logger(__name__)
 
 CROP_PATTERNS = re.compile(
-    r"\b(tomato|potato|rice|wheat|cotton|maize|corn|onion|chilli|pepper|"
-    r"mango|banana|sugarcane|soybean|groundnut|mustard|sunflower|turmeric|ginger)\b",
+    r"\b(tomatoes?|potatoes?|rice|wheat|cotton|maize|corn|onions?|chillis?|peppers?|"
+    r"mangoes?|bananas?|sugarcane|soybeans?|groundnuts?|mustard|sunflower|turmeric|ginger)\b",
     re.IGNORECASE,
 )
 AREA_PATTERN = re.compile(r"(\d+(?:\.\d+)?)\s*(?:acre|acres|hectare|hectares|bigha)", re.IGNORECASE)

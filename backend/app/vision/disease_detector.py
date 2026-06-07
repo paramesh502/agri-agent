@@ -36,7 +36,7 @@ If this is not a plant image, return: {"error": "Not a plant image"}
 
 def _get_gemini_model():
     genai.configure(api_key=settings.gemini_api_key)
-    return genai.GenerativeModel("gemini-1.5-flash")
+    return genai.GenerativeModel("gemini-2.5-flash")
 
 
 async def analyze_crop_image(image_bytes: bytes, content_type: str = "image/jpeg") -> dict:
@@ -47,7 +47,7 @@ async def analyze_crop_image(image_bytes: bytes, content_type: str = "image/jpeg
 
         response = model.generate_content(
             [DISEASE_PROMPT, image],
-            generation_config=genai.GenerationConfig(
+            generation_config=genai.types.GenerationConfig(
                 temperature=0.1,
                 max_output_tokens=1024,
             ),

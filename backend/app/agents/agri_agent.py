@@ -1,6 +1,6 @@
 """
-AgriAgent — LangGraph ReAct agent powered by Groq (Llama 3.3 70B) — FREE tier.
-
+AgriAgent — LangGraph ReAct agent powered by Google Gemini 2.5 Flash — FREE tier.
+Free quota: 1500 requests/day, 15 RPM.
 Graph: User → agent node ⟷ tool executor → final answer
 """
 from __future__ import annotations
@@ -8,7 +8,7 @@ from __future__ import annotations
 import json
 from typing import Annotated, Any, TypedDict, Literal
 
-from langchain_groq import ChatGroq
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.messages import HumanMessage, AIMessage, SystemMessage, ToolMessage
 from langchain_core.tools import tool as lc_tool
 from langgraph.graph import StateGraph, END
@@ -23,12 +23,12 @@ from app.core.logging import get_logger
 logger = get_logger(__name__)
 settings = get_settings()
 
-# Groq free tier: llama-3.3-70b-versatile — excellent tool calling, 14400 req/day
-llm = ChatGroq(
-    model="llama-3.3-70b-versatile",
-    groq_api_key=settings.groq_api_key,
+# Gemini 2.5 Flash — free tier, excellent tool calling + vision
+llm = ChatGoogleGenerativeAI(
+    model="gemini-2.5-flash",
+    google_api_key=settings.gemini_api_key,
     temperature=0.3,
-    max_tokens=2048,
+    max_output_tokens=2048,
 )
 
 
@@ -101,7 +101,7 @@ RULES:
 2. Use farmer's crop context when calling tools if known.
 3. For pesticide/spray questions, ALWAYS call weather_tool first.
 4. Give short, practical, actionable advice.
-5. Recommend local KVK when unsure.
+5. Recommend local KVK (Krishi Vigyan Kendra) when unsure.
 6. Format responses clearly with bullet points where helpful.
 """
 
