@@ -22,4 +22,14 @@ def rerank(query: str, passages: List[str], top_k: int = 5) -> List[Dict[str, An
     ranker = get_ranker()
     request = RerankRequest(query=query, passages=[{"text": p} for p in passages])
     results = ranker.rerank(request)
-    return [{"index": r["index"], "score": r["score"], "text": r["text"]} for r in results[:top_k]]
+    # Build index from text match since new flashrank drops the index field
+    text_to_idx = {p: i for i, p in enumerate(passages)}
+    output = []
+    for r in results[:top_k]:
+        text = r["text"]
+        output.append({
+            "index": text_to_idx.get(text, 0),
+            "score": float(r["score"]),
+            "text": text,
+        })
+    return output

@@ -1,5 +1,6 @@
-"""Hybrid retrieval: dense (ChromaDB) + sparse (BM25) with cross-encoder reranking."""
+"""Hybrid retrieval: dense (ChromaDB local) + sparse (BM25) with cross-encoder reranking."""
 from typing import List, Dict, Any
+from pathlib import Path
 import chromadb
 from rank_bm25 import BM25Okapi
 from app.core.config import get_settings
@@ -14,9 +15,12 @@ TOP_K_DENSE = 20
 TOP_K_SPARSE = 20
 TOP_K_FINAL = 5
 
+CHROMA_LOCAL_DIR = Path(__file__).parent.parent.parent / "data" / "chroma_db"
 
-def get_collection() -> chromadb.Collection:
-    client = chromadb.HttpClient(host=settings.chroma_host, port=settings.chroma_port)
+
+def get_collection():
+    CHROMA_LOCAL_DIR.mkdir(parents=True, exist_ok=True)
+    client = chromadb.PersistentClient(path=str(CHROMA_LOCAL_DIR))
     return client.get_or_create_collection(
         name=settings.chroma_collection,
         metadata={"hnsw:space": "cosine"},

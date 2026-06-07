@@ -1,0 +1,117 @@
+TOMATO CULTIVATION AND PEST MANAGEMENT GUIDE
+Source: ICAR-Indian Institute of Vegetable Research / NIPHM
+
+=== CROP PROFILE ===
+Botanical name: Solanum lycopersicum
+Family: Solanaceae
+Season: Kharif (June-July), Rabi (Oct-Nov), Zaid (Feb-Mar)
+Temperature: 21-24°C optimal
+Soil: Well-drained loamy soil, pH 6.0-7.0
+Spacing: 60 cm x 45 cm
+Irrigation: Every 7-10 days; critical at flowering and fruit set
+
+=== NUTRIENT MANAGEMENT ===
+Basal dose per acre:
+- FYM/Compost: 8-10 tonnes
+- NPK: 50:40:30 kg/acre (N:P:K)
+Top dressing:
+- 30 days after transplanting: 25 kg N/acre (Urea)
+- 45 days after transplanting: 25 kg N/acre (Urea)
+Micronutrients: Zinc sulphate 10 kg/acre if deficient
+Foliar spray: 0.5% Boric acid at flowering for better fruit set
+
+=== MAJOR DISEASES ===
+
+1. EARLY BLIGHT (Alternaria solani)
+Symptoms: Circular brown spots with concentric rings on older leaves; target board appearance; yellowing around lesions
+Favored by: Warm humid weather, 24-29°C temperature
+Management:
+- Remove and destroy infected leaves
+- Spray Mancozeb 75% WP @ 2g/L water
+- Spray Chlorothalonil 75% WP @ 2g/L water
+- Spray Azoxystrobin 23% SC @ 1ml/L
+- Repeat spray every 10-14 days
+
+2. LATE BLIGHT (Phytophthora infestans)
+Symptoms: Water-soaked greasy lesions on leaves; white mycelial growth on underside; rapid spread in cool humid weather
+Favored by: Cool wet weather, 10-20°C, high humidity >90%
+Management:
+- Spray Metalaxyl + Mancozeb @ 2.5g/L immediately on first appearance
+- Spray Cymoxanil + Mancozeb @ 2g/L
+- Avoid overhead irrigation
+- Remove and burn infected plants
+
+3. TOMATO LEAF CURL VIRUS (TLCV)
+Symptoms: Upward curling of leaves; yellowing; stunted growth; transmitted by whitefly
+Management:
+- Control whitefly vector using Yellow sticky traps
+- Spray Imidacloprid 17.8 SL @ 0.3ml/L or Thiamethoxam 25 WG @ 0.3g/L
+- Remove infected plants immediately
+- Use virus-free certified seedlings
+- Reflective mulches repel whiteflies
+
+4. FUSARIUM WILT (Fusarium oxysporum)
+Symptoms: Yellowing of lower leaves; wilting of one side of plant; brown discoloration of vascular tissue
+Management:
+- Soil solarization before planting
+- Seed treatment with Trichoderma viride @ 4g/kg seed
+- Drench with Carbendazim 50% WP @ 1g/L at base of plant
+- Use resistant varieties: Arka Vikram, Arka Ahuti
+
+5. DAMPING OFF (Pythium/Rhizoctonia)
+Symptoms: Seedling collapse at soil level; water-soaked lesions on stem base
+Management:
+- Treat nursery bed with Formalin 40% @ 1:50 dilution
+- Seed treatment with Thiram 75% WS @ 3g/kg
+- Avoid waterlogging in nursery
+- Drench with Metalaxyl @ 1g/L
+
+=== MAJOR PESTS ===
+
+1. APHIDS (Aphis gossypii / Myzus persicae)
+Symptoms: Colonies on growing tips; yellowing; honeydew and sooty mould; transmit viruses
+Management:
+- Yellow sticky traps @ 10-15/acre
+- Spray Dimethoate 30 EC @ 2ml/L or Imidacloprid 17.8 SL @ 0.3ml/L
+- Neem seed kernel extract (NSKE) 5%
+- Encourage natural enemies (ladybird beetle, syrphid flies)
+
+2. WHITEFLY (Bemisia tabaci)
+Symptoms: Yellowing; sticky honeydew; sooty mould; TLCV vector
+Management:
+- Yellow sticky traps
+- Spray Thiamethoxam 25 WG @ 0.3g/L or Spiromesifen 22.9 SC @ 1ml/L
+- Neem oil 2ml/L + soap 1ml/L
+
+3. FRUIT BORER (Helicoverpa armigera)
+Symptoms: Circular holes in fruits; larva feeds inside fruit; frass visible
+Management:
+- Install pheromone traps @ 5/acre for monitoring
+- Spray Emamectin benzoate 5 SG @ 0.4g/L or Spinosad 45 SC @ 0.3ml/L
+- Spray Bt (Bacillus thuringiensis) @ 1g/L for young larvae
+- Hand pick and destroy larvae
+
+4. TOMATO MITE (Tetranychus urticae)
+Symptoms: Stippling on leaves; bronze/yellow appearance; webbing on undersides
+Management:
+- Spray water on leaf undersides (physical removal)
+- Spray Dicofol 18.5 EC @ 2.5ml/L or Abamectin 1.8 EC @ 0.5ml/L
+- Neem oil 3ml/L
+
+=== HARVEST ===
+Maturity: 60-90 days from transplanting
+Yield: 20-25 tonnes/acre (hybrid); 15-20 tonnes/acre (open pollinated)
+Harvesting: When fruits turn light red; harvest every 4-5 days
+Post-harvest: Store at 12-15°C for 2-3 weeks
+
+=== RECOMMENDED VARIETIES ===
+Hybrid: Arka Samrat, Arka Vishal, NS 585, Mahyco 502
+Open pollinated: Arka Ahuti, Arka Vikram, Pusa Ruby
+Cherry tomato: Arka Bhagyashree
+
+=== SPRAY SCHEDULE ===
+Week 1-2 after transplant: Imidacloprid (whitefly/aphid prevention)
+Week 3-4: Mancozeb (early blight prevention)
+Week 5-6: Chlorothalonil + Emamectin (disease + fruit borer)
+Week 7-8: Azoxystrobin (disease control)
+Note: Always check weather before spraying. Avoid spraying before rain.

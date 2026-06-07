@@ -1,0 +1,98 @@
+FERTILIZER RECOMMENDATIONS AND SOIL MANAGEMENT
+Source: ICAR Soil Science Division / State Agriculture Universities
+
+=== UNDERSTANDING SOIL HEALTH ===
+
+Soil pH and its importance:
+- 6.0-7.0: Ideal for most crops; maximum nutrient availability
+- Below 6.0 (Acidic): Apply lime (CaCO3) @ 400-800 kg/acre; common in NE India, forest soils
+- Above 7.5 (Alkaline): Apply Gypsum @ 2-4 tonnes/acre; common in arid/semi-arid regions
+- Get soil tested every 3 years from nearest KVK or IARI lab
+
+Organic Carbon:
+- Low OC (<0.5%): Add 10 tonnes FYM/acre every year; green manuring
+- Medium OC (0.5-0.75%): Add 5 tonnes FYM/acre
+- High OC (>0.75%): Maintain with 2-3 tonnes FYM/acre
+
+=== MAJOR FERTILIZERS ===
+
+NITROGEN SOURCES:
+- Urea (46% N): Most common; apply in 2-3 splits; cover after application
+- DAP (18% N + 46% P2O5): Good basal fertilizer; provides both N and P
+- Ammonium Sulphate (21% N): Also provides Sulphur; good for groundnut, sunflower
+- CAN (Calcium Ammonium Nitrate, 25% N): Good for alkaline soils
+- Avoid applying urea before heavy rain (leaching)
+- Apply N fertilizer when soil has some moisture but not waterlogged
+
+PHOSPHORUS SOURCES:
+- SSP (Single Super Phosphate, 16% P2O5): Also provides Ca and S; good for all soils
+- DAP (46% P2O5): Most concentrated; good starter fertilizer
+- Rock Phosphate: For acidic soils only; slow release; cheaper
+- Apply P as basal dose (at sowing/planting); P does not move in soil
+
+POTASSIUM SOURCES:
+- MOP (Muriate of Potash, 60% K2O): Most common; good for most crops
+- SOP (Sulphate of Potash, 50% K2O): Better for chloride-sensitive crops (potato, tobacco)
+- Apply K as basal or split application
+
+SECONDARY AND MICRONUTRIENTS:
+- Zinc (ZnSO4.7H2O): 10 kg/acre for zinc-deficient soils; common in India
+  Deficiency: White/pale striping on young leaves; stunted growth
+- Boron (Borax): 2 kg/acre; important for groundnut, sunflower, canola
+  Deficiency: Hollow heart in groundnut; poor fruit set
+- Sulphur (Elemental S or SSP): 8-10 kg S/acre; important for oilseeds, pulses
+- Iron (FeSO4): 5 kg/acre; deficiency in alkaline soils (interveinal chlorosis)
+
+=== CROP-WISE FERTILIZER RECOMMENDATIONS (kg/acre) ===
+
+Tomato:        N:P:K = 50:40:30 + 8 tonnes FYM
+Brinjal:       N:P:K = 50:25:20 + 6 tonnes FYM
+Potato:        N:P:K = 80:40:40 + 10 tonnes FYM
+Onion:         N:P:K = 40:20:20 + 6 tonnes FYM
+Rice (Kharif): N:P:K = 50:25:25
+Wheat (Rabi):  N:P:K = 60:30:30
+Maize:         N:P:K = 60:30:30 + 4 tonnes FYM
+Cotton:        N:P:K = 60:30:30 + 4 tonnes FYM
+Groundnut:     N:P:K = 10:20:20 + Gypsum 100 kg/acre
+Soybean:       N:P:K = 10:30:20 (Rhizobium inoculant)
+Sugarcane:     N:P:K = 120:60:60 + 10 tonnes FYM
+
+=== BIOFERTILIZERS (FREE NITROGEN) ===
+Rhizobium: For legumes (soybean, groundnut, chickpea, cowpea)
+  - Treat seed with 200g/10 kg seed before sowing
+  - Reduces N requirement by 20-25 kg/acre
+
+Azotobacter: For non-legume crops (wheat, maize, vegetables)
+  - Mix 200g/10 kg seed; saves 20-25% nitrogen
+
+PSB (Phosphate Solubilizing Bacteria): For all crops
+  - Increases P availability; reduces P requirement by 20-25%
+  - Mix 200g/10 kg seed
+
+Blue-Green Algae (BGA): For rice
+  - Apply 10 kg/acre in standing water; free N source
+
+=== ORGANIC FARMING OPTIONS ===
+FYM (Farm Yard Manure): Contains 0.5% N, 0.25% P, 0.5% K; 8-10 tonnes/acre
+Vermicompost: Contains 1.5-2% N; 1-2 tonnes/acre; better than FYM
+Neem cake: 2 tonnes/acre; also controls soil pests; N source
+Bone meal: Good P source for organic farming; 500 kg/acre
+Wood ash: Good K source; also raises pH; 500 kg/acre
+
+=== FERTIGATION (DRIP IRRIGATION) ===
+Benefits: 30-40% water saving; 20-25% fertilizer saving; direct root zone feeding
+Suitable fertilizers: Urea, MOP, MAP (Mono Ammonium Phosphate), KNO3
+Schedule for tomato:
+  Week 1-2: 19:19:19 NPK @ 2.5 kg/week
+  Week 3-6 (vegetative): 20:20:20 @ 3 kg/week
+  Week 7-10 (flowering): 12:61:0 (MAP) @ 2 kg/week + 13:0:45 @ 2 kg/week
+  Week 11+ (fruiting): 0:0:50 (SOP) @ 3 kg/week
+
+=== INTEGRATED NUTRIENT MANAGEMENT (INM) ===
+Best practice: Combine organic + inorganic + biofertilizers
+Example for tomato:
+  - FYM 8 tonnes/acre (basal)
+  - Vermicompost 1 tonne/acre (basal)
+  - Rhizobium/Azotobacter (seed treatment)
+  - Chemical NPK 50% of recommended dose
+  - Result: Equal yield, better soil health, lower cost

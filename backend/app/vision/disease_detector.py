@@ -36,7 +36,7 @@ If this is not a plant image, return: {"error": "Not a plant image"}
 
 def _get_gemini_model():
     genai.configure(api_key=settings.gemini_api_key)
-    return genai.GenerativeModel("gemini-2.5-flash")
+    return genai.GenerativeModel("gemini-2.0-flash")
 
 
 async def analyze_crop_image(image_bytes: bytes, content_type: str = "image/jpeg") -> dict:

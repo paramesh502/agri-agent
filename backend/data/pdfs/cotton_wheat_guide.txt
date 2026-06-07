@@ -1,0 +1,122 @@
+COTTON AND WHEAT PEST MANAGEMENT GUIDE
+Source: ICAR-Central Institute for Cotton Research / ICAR-IIWBR
+
+=====================================
+COTTON (Gossypium hirsutum / G. arboreum)
+=====================================
+
+=== CROP PROFILE ===
+Season: Kharif (May-June sowing; Oct-Jan harvest)
+Soil: Deep black cotton soil, pH 6.0-8.0
+Spacing: 90 cm x 60 cm (hybrid Bt); 60 cm x 30 cm (desi)
+Irrigation: 10-15 irrigations over season; critical at squaring, flowering, boll formation
+Seed rate: 1.5-2 kg/acre (Bt hybrid); 4-5 kg/acre (desi)
+
+=== NUTRIENT MANAGEMENT ===
+NPK per acre: 60:30:30 kg
+Basal: Full P, Full K, 1/3 N
+30 DAS: 1/3 N
+60 DAS: 1/3 N
+Foliar: Boric acid 0.2% + DAP 2% at flowering improves boll setting
+
+=== MAJOR PESTS OF COTTON ===
+
+1. PINK BOLLWORM (Pectinophora gossypiella)
+Symptoms: Rosette flowers; damaged bolls with 2 holes; larvae inside boll eating seeds
+Most damaging pest; causes 20-80% loss
+Management:
+- Pheromone traps @ 5/acre for monitoring (threshold: 8-10 moths/trap/week)
+- Spray Chlorantraniliprole 18.5 SC @ 0.3ml/L or Emamectin benzoate 5 SG @ 0.4g/L
+- Spinosad 45 SC @ 0.3ml/L
+- Bt spray for early instar larvae
+- Collect and destroy fallen bolls
+
+2. AMERICAN BOLLWORM (Helicoverpa armigera)
+Symptoms: Round holes on bolls; frass outside; young larvae on leaves
+Management:
+- NPV (Nuclear Polyhedrosis Virus) @ 250 LE/acre
+- Pheromone traps @ 5/acre
+- Spray Emamectin benzoate 5 SG @ 0.4g/L or Indoxacarb 14.5 SC @ 1ml/L
+- Avoid pyrethroid sprays in early season (kills natural enemies)
+
+3. APHIDS (Aphis gossypii)
+Symptoms: Curling of leaves; honeydew + sooty mould; colony on growing tips
+Management:
+- Spray Dimethoate 30 EC @ 2ml/L or Imidacloprid 17.8 SL @ 0.3ml/L
+- Neem oil 3ml/L + soap
+- Encourage ladybird beetles
+
+4. WHITEFLY (Bemisia tabaci) - Vector of Cotton Leaf Curl Virus
+Symptoms: Yellowing; sooty mould; leaf curl disease
+Management:
+- Yellow sticky traps @ 8-10/acre
+- Spray Spiromesifen 22.9 SC @ 1ml/L or Pyriproxyfen 10 EC @ 0.5ml/L
+- Neem kernel extract 5%
+
+5. JASSIDS / LEAFHOPPERS (Amrasca biguttula)
+Symptoms: Leaf margins turn yellow/red/brown (hopper burn); vector of disease
+Management:
+- Spray Dimethoate 30 EC @ 2ml/L or Imidacloprid 17.8 SL @ 0.3ml/L
+- Hairy leaf varieties (LRA 5166) less susceptible
+
+=====================================
+WHEAT (Triticum aestivum / T. durum)
+=====================================
+
+=== CROP PROFILE ===
+Season: Rabi (Oct-Nov sowing; March-April harvest)
+Soil: Loamy/clay loam, pH 6.5-7.5
+Temperature: 15-22°C vegetative; 14-15°C grain filling
+Spacing: 22.5 cm row-to-row; broadcast 100 kg/acre
+Seed rate: 40 kg/acre (irrigated); 50 kg/acre (rainfed)
+Irrigation: 4-6 irrigations; critical at CRI (21 DAS), tillering, jointing, heading, grain filling
+
+=== NUTRIENT MANAGEMENT ===
+Irrigated: NPK 60:30:30 kg/acre
+Rainfed: NPK 40:20:0 kg/acre
+Basal: Full P, Full K, 1/2 N
+Top dressing at CRI (21 DAS): 1/2 N
+Zinc: 10 kg ZnSO4/acre if deficient
+
+=== MAJOR DISEASES OF WHEAT ===
+
+1. YELLOW RUST / STRIPE RUST (Puccinia striiformis)
+Symptoms: Yellow powdery stripes parallel to leaf veins; most common and damaging in North India hills
+Favored by: Cool moist weather, 10-15°C
+Management:
+- Use resistant varieties: HD 3086, GW 322, K 307
+- Spray Propiconazole 25 EC @ 1ml/L at first sign
+- Tebuconazole 25.9 EC @ 1ml/L
+- Repeat after 10-14 days if needed
+
+2. BROWN RUST / LEAF RUST (Puccinia triticina)
+Symptoms: Round/oval orange-brown pustules scattered on leaves
+Management:
+- Propiconazole 25 EC @ 1ml/L
+- Mancozeb 75 WP @ 2g/L (preventive)
+
+3. LOOSE SMUT (Ustilago tritici)
+Symptoms: Smutted ears with black powder (spores) in place of grains
+Management:
+- Seed treatment: Carboxin 37.5% + Thiram 37.5% DS @ 3g/kg
+- Tebuconazole 2% WS @ 1.5g/kg seed
+- Use certified disease-free seed
+
+=== MAJOR PESTS OF WHEAT ===
+
+1. APHIDS (Sitobion avenae / Rhopalosiphum padi)
+Symptoms: Colonies on leaves and ears; honeydew; yellowing; reduce grain weight
+Management:
+- Spray Dimethoate 30 EC @ 1.5ml/L or Thiamethoxam 25 WG @ 0.3g/L
+- Natural enemies (parasitic wasps) usually provide adequate control; spray only at >5 aphids/tiller
+
+2. TERMITES (Microtermes obesi)
+Symptoms: Wilting plants; tunneling in roots/stem base; white insects in soil
+Management:
+- Chlorpyrifos 20 EC @ 2.5L/acre soil drench
+- Treat seed with Imidacloprid 600 FS @ 1.25ml/kg seed
+
+=== HARVEST ===
+Maturity: Grain moisture 12-14%; leaves turn golden yellow
+Yield: 18-22 q/acre (irrigated); 12-15 q/acre (rainfed)
+Storage: Dry to <12% moisture; hermetic storage prevents weevil damage
