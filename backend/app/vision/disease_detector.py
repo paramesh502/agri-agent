@@ -1,12 +1,13 @@
 """
-Crop disease detection using Google Gemini 1.5 Flash vision — FREE tier.
-Free quota: 1500 requests/day, 15 RPM.
+Crop disease detection using Google Gemini 2.0 Flash vision — FREE tier (15 RPM).
+Uses the new google.genai SDK (v2).
 """
 import base64
 import json
-import google.generativeai as genai
-from PIL import Image
 import io
+from google import genai
+from google.genai import types
+from PIL import Image
 from app.core.config import get_settings
 from app.core.logging import get_logger
 
@@ -17,7 +18,7 @@ DISEASE_PROMPT = """You are an expert agricultural plant pathologist.
 
 Analyze this crop/plant image and provide a diagnosis.
 
-Respond ONLY with valid JSON in this exact format (no markdown, no explanation):
+Respond ONLY with valid JSON (no markdown, no code fences):
 {
   "crop": "crop name",
   "disease": "disease name or Healthy",
@@ -34,20 +35,20 @@ If this is not a plant image, return: {"error": "Not a plant image"}
 """
 
 
-def _get_gemini_model():
-    genai.configure(api_key=settings.gemini_api_key)
-    return genai.GenerativeModel("gemini-2.0-flash")
+def _get_client() -> genai.Client:
+    return genai.Client(api_key=settings.gemini_api_key)
 
 
 async def analyze_crop_image(image_bytes: bytes, content_type: str = "image/jpeg") -> dict:
-    """Analyze crop image using Gemini 1.5 Flash (free tier)."""
+    """Analyze crop image using Gemini 2.0 Flash (free tier, 15 RPM)."""
     try:
+        client = _get_client()
         image = Image.open(io.BytesIO(image_bytes))
-        model = _get_gemini_model()
 
-        response = model.generate_content(
-            [DISEASE_PROMPT, image],
-            generation_config=genai.types.GenerationConfig(
+        response = client.models.generate_content(
+            model="gemini-2.0-flash",
+            contents=[DISEASE_PROMPT, image],
+            config=types.GenerateContentConfig(
                 temperature=0.1,
                 max_output_tokens=1024,
             ),
@@ -55,8 +56,9 @@ async def analyze_crop_image(image_bytes: bytes, content_type: str = "image/jpeg
 
         text = response.text.strip()
         # Strip markdown fences if present
-        if text.startswith("```"):
-            text = text.split("```")[1]
+        if "```" in text:
+            parts = text.split("```")
+            text = parts[1] if len(parts) > 1 else text
             if text.startswith("json"):
                 text = text[4:]
         text = text.strip()

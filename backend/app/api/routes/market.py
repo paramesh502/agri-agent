@@ -6,5 +6,5 @@ router = APIRouter(prefix="/market", tags=["market"])
 
 
 @router.get("/prices")
-async def get_prices(crop: str = Query(...), state: Optional[str] = Query(None, default="")):
+async def get_prices(crop: str = Query(...), state: Optional[str] = Query(default="")):
     return await get_market_prices(crop, state or "")
