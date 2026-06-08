@@ -25,7 +25,7 @@ settings = get_settings()
 
 # Gemini 2.5 Flash — free tier, excellent tool calling + vision
 llm = ChatGoogleGenerativeAI(
-    model="gemini-2.0-flash",
+    model="gemini-2.5-flash-lite",
     google_api_key=settings.gemini_api_key,
     temperature=0.3,
     max_output_tokens=2048,

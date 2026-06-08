@@ -134,7 +134,7 @@ export default function HomePage() {
         </div>
         <div>
           <h1 className="font-bold text-lg leading-tight">AgriAgent</h1>
-          <p className="text-agri-200 text-xs">Powered by Claude · ICAR · Agmarknet</p>
+          <p className="text-agri-200 text-xs">Powered by Gemini · ICAR · Agmarknet</p>
         </div>
         {(analyzing) && (
           <div className="ml-auto flex items-center gap-2 text-agri-200 text-xs">

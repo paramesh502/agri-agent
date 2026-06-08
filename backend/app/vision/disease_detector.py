@@ -46,7 +46,7 @@ async def analyze_crop_image(image_bytes: bytes, content_type: str = "image/jpeg
         image = Image.open(io.BytesIO(image_bytes))
 
         response = client.models.generate_content(
-            model="gemini-2.0-flash",
+            model="gemini-2.5-flash-lite",
             contents=[DISEASE_PROMPT, image],
             config=types.GenerateContentConfig(
                 temperature=0.1,
