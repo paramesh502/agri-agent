@@ -11,10 +11,10 @@ interface Props {
 }
 
 const SUGGESTIONS = [
-  "How do I control aphids on tomatoes?",
-  "What fertilizer for rice?",
-  "Can I spray pesticide tomorrow?",
-  "What is today's tomato price?",
+  "Aphid control on tomatoes",
+  "Rice fertilizer schedule",
+  "Is tomorrow safe to spray?",
+  "Tomato mandi price today",
 ];
 
 export default function ChatInput({ value, onChange, onSend, onImageUpload, loading }: Props) {

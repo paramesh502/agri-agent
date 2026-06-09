@@ -1,7 +1,7 @@
 "use client";
-import React, { useState, useRef, useEffect, useCallback } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { v4 as uuidv4 } from "uuid";
-import { Leaf, ScanLine, Loader2 } from "lucide-react";
+import { Leaf, ScanLine, BookOpen, CloudSun, TrendingUp, Microscope } from "lucide-react";
 import MessageBubble from "@/components/chat/MessageBubble";
 import ChatInput from "@/components/chat/ChatInput";
 import DiseaseCard from "@/components/chat/DiseaseCard";
@@ -9,6 +9,29 @@ import FarmerProfile from "@/components/profile/FarmerProfile";
 import { sendMessage, analyzeImage, getFarmerProfile } from "@/lib/api";
 import { getSessionId } from "@/lib/session";
 import type { Message, FarmerContext, DiseaseResult } from "@/types";
+
+const FEATURES = [
+  {
+    icon: BookOpen,
+    title: "Crop Knowledge",
+    desc: "ICAR & KVK expert advice on cultivation, pest control, and soil management",
+  },
+  {
+    icon: Microscope,
+    title: "Disease Detection",
+    desc: "Upload a leaf photo to instantly identify diseases and get treatment plans",
+  },
+  {
+    icon: CloudSun,
+    title: "Weather & Spray Advisory",
+    desc: "Real-time conditions with safe spray window recommendations",
+  },
+  {
+    icon: TrendingUp,
+    title: "Market Prices",
+    desc: "Live mandi prices from Agmarknet across all Indian states",
+  },
+];
 
 export default function HomePage() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -21,15 +44,6 @@ export default function HomePage() {
   const sessionId = getSessionId();
 
   useEffect(() => {
-    setMessages([
-      {
-        id: "welcome",
-        role: "assistant",
-        content:
-          "Namaste! I'm AgriAgent, your AI farming assistant.\n\nI can help you with:\n- **Crop advice** from ICAR/KVK knowledge base\n- **Disease detection** — upload a leaf photo\n- **Weather & spray advisory** for your location\n- **Market prices** from Agmarknet\n\nTell me about your farm or ask any question!",
-        timestamp: new Date(),
-      },
-    ]);
     refreshProfile();
   }, []);
 
@@ -73,9 +87,10 @@ export default function HomePage() {
       setMessages((prev) => [...prev, aiMsg]);
       if (data.farmer_context) setFarmerContext(data.farmer_context);
     } catch (err: any) {
-      const msg = err?.message?.includes("429") || err?.message?.includes("quota")
-        ? "Gemini API rate limit reached. Please wait 1 minute and try again (free tier: 15 requests/min)."
-        : "Sorry, I encountered an error. Please try again.";
+      const msg =
+        err?.message?.includes("429") || err?.message?.includes("quota")
+          ? "API rate limit reached. Please wait a moment and try again."
+          : "Something went wrong. Please try again.";
       setMessages((prev) => [
         ...prev,
         { id: uuidv4(), role: "assistant", content: msg, timestamp: new Date() },
@@ -103,8 +118,8 @@ export default function HomePage() {
       setDiseaseResult(result);
 
       const summary = result.healthy
-        ? `✅ Your ${result.crop} looks healthy! ${result.description}`
-        : `🔍 Detected: **${result.disease}** on ${result.crop} (${result.confidence} confidence). See the detailed analysis below.`;
+        ? `Your ${result.crop} looks healthy. ${result.description}`
+        : `Detected: **${result.disease}** on ${result.crop} (${result.confidence} confidence). See the detailed analysis below.`;
 
       setMessages((prev) => [
         ...prev,
@@ -125,19 +140,21 @@ export default function HomePage() {
     }
   };
 
+  const isEmpty = messages.length === 0;
+
   return (
     <div className="flex flex-col h-screen max-w-3xl mx-auto shadow-xl">
       {/* Header */}
-      <header className="bg-agri-700 text-white px-4 py-3 flex items-center gap-3 shadow-md flex-shrink-0">
+      <header className="bg-agri-700 text-white px-5 py-4 flex items-center gap-3 shadow-md flex-shrink-0">
         <div className="w-9 h-9 rounded-full bg-agri-500 flex items-center justify-center">
           <Leaf size={20} className="text-white" />
         </div>
-        <div>
-          <h1 className="font-bold text-lg leading-tight">AgriAgent</h1>
+        <div className="flex-1">
+          <h1 className="font-bold text-lg leading-tight tracking-tight">AgriAgent</h1>
           <p className="text-agri-200 text-xs">Powered by Gemini · ICAR · Agmarknet</p>
         </div>
-        {(analyzing) && (
-          <div className="ml-auto flex items-center gap-2 text-agri-200 text-xs">
+        {analyzing && (
+          <div className="flex items-center gap-2 text-agri-200 text-xs">
             <ScanLine size={14} className="animate-pulse" />
             Analyzing...
           </div>
@@ -147,30 +164,63 @@ export default function HomePage() {
       {/* Farmer profile bar */}
       <FarmerProfile context={farmerContext} />
 
-      {/* Messages */}
-      <div className="flex-1 overflow-y-auto scrollbar-thin p-4 space-y-4 bg-agri-50">
-        {messages.map((msg) => (
-          <MessageBubble key={msg.id} message={msg} />
-        ))}
-
-        {diseaseResult && !diseaseResult.error && (
-          <div className="animate-fade-in">
-            <DiseaseCard result={diseaseResult} />
-          </div>
-        )}
-
-        {(loading || analyzing) && (
-          <div className="flex gap-3 animate-fade-in">
-            <div className="w-8 h-8 rounded-full bg-agri-700 flex items-center justify-center flex-shrink-0">
-              <Leaf size={16} className="text-white" />
-            </div>
-            <div className="bg-white border border-agri-100 rounded-2xl rounded-tl-none px-4 py-3 shadow-sm">
-              <div className="flex gap-1.5 items-center h-5">
-                <span className="w-1.5 h-1.5 bg-agri-400 rounded-full animate-bounce [animation-delay:0ms]" />
-                <span className="w-1.5 h-1.5 bg-agri-400 rounded-full animate-bounce [animation-delay:150ms]" />
-                <span className="w-1.5 h-1.5 bg-agri-400 rounded-full animate-bounce [animation-delay:300ms]" />
+      {/* Messages / Welcome */}
+      <div className="flex-1 overflow-y-auto scrollbar-thin p-4 bg-agri-50">
+        {isEmpty ? (
+          <div className="flex flex-col items-center justify-center h-full gap-6 py-8">
+            {/* Hero */}
+            <div className="text-center space-y-2">
+              <div className="w-14 h-14 rounded-2xl bg-agri-700 flex items-center justify-center mx-auto shadow-md">
+                <Leaf size={28} className="text-white" />
               </div>
+              <h2 className="text-xl font-bold text-agri-800">Namaste, welcome to AgriAgent</h2>
+              <p className="text-sm text-gray-500 max-w-xs">
+                Your AI-powered farming assistant. Ask anything about your crops.
+              </p>
             </div>
+
+            {/* Feature cards */}
+            <div className="grid grid-cols-2 gap-3 w-full max-w-md">
+              {FEATURES.map(({ icon: Icon, title, desc }) => (
+                <div
+                  key={title}
+                  className="bg-white rounded-2xl p-4 border border-agri-100 shadow-sm hover:shadow-md hover:border-agri-300 transition-all cursor-default"
+                >
+                  <div className="w-8 h-8 rounded-lg bg-agri-50 flex items-center justify-center mb-2">
+                    <Icon size={16} className="text-agri-600" />
+                  </div>
+                  <p className="text-sm font-semibold text-gray-800 mb-0.5">{title}</p>
+                  <p className="text-xs text-gray-400 leading-relaxed">{desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {messages.map((msg) => (
+              <MessageBubble key={msg.id} message={msg} />
+            ))}
+
+            {diseaseResult && !diseaseResult.error && (
+              <div className="animate-fade-in">
+                <DiseaseCard result={diseaseResult} />
+              </div>
+            )}
+
+            {(loading || analyzing) && (
+              <div className="flex gap-3 animate-fade-in">
+                <div className="w-8 h-8 rounded-full bg-agri-700 flex items-center justify-center flex-shrink-0">
+                  <Leaf size={16} className="text-white" />
+                </div>
+                <div className="bg-white border border-agri-100 rounded-2xl rounded-tl-none px-4 py-3 shadow-sm">
+                  <div className="flex gap-1.5 items-center h-5">
+                    <span className="w-1.5 h-1.5 bg-agri-400 rounded-full animate-bounce [animation-delay:0ms]" />
+                    <span className="w-1.5 h-1.5 bg-agri-400 rounded-full animate-bounce [animation-delay:150ms]" />
+                    <span className="w-1.5 h-1.5 bg-agri-400 rounded-full animate-bounce [animation-delay:300ms]" />
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         )}
         <div ref={bottomRef} />
