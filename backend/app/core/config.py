@@ -1,5 +1,10 @@
-from pydantic_settings import BaseSettings, SettingsConfigDict
 from functools import lru_cache
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+# backend/app/core/config.py -> backend/data/agriagent.db
+_DEFAULT_SQLITE = Path(__file__).resolve().parents[2] / "data" / "agriagent.db"
 
 
 class Settings(BaseSettings):
@@ -7,8 +12,9 @@ class Settings(BaseSettings):
     groq_api_key: str = ""         # console.groq.com — Llama 3.3 70B, free
     gemini_api_key: str = ""       # aistudio.google.com — vision, free
 
-    # Database
-    database_url: str = "postgresql+asyncpg://agriagent:agriagent@localhost:5432/agriagent"
+    # Database: SQLite file by default (zero setup). Set DATABASE_URL to a
+    # postgresql+asyncpg:// URL to use PostgreSQL (docker-compose does this).
+    database_url: str = f"sqlite+aiosqlite:///{_DEFAULT_SQLITE}"
     postgres_user: str = "agriagent"
     postgres_password: str = "agriagent"
     postgres_db: str = "agriagent"

@@ -34,3 +34,7 @@ backend/data/embeddings/
 *.pt
 *.bin
 *.safetensors
+
+# Runtime SQLite database (created on first start)
+backend/data/*.db
+*.tsbuildinfo
