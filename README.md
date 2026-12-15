@@ -1,174 +1,165 @@
-# AgriAgent — Agentic AI Copilot for Farmers
+# AgriAgent: an agentic AI copilot for Indian farmers
 
-An end-to-end Agentic AI system that helps Indian farmers with crop advice, disease detection, weather-based spray decisions, and live market prices. **100% free to run.**
+[![CI](https://github.com/paramesh502/agri-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/paramesh502/agri-agent/actions/workflows/ci.yml)
+
+A chat assistant that answers crop questions from a local knowledge base, diagnoses
+leaf diseases from photos, gives weather-based spray advice and looks up mandi
+prices. A LangGraph ReAct agent decides which of these tools to call for each
+question. Every service it uses has a free tier.
+
+## The problem
+
+Advice on pests, fertiliser, weather and prices sits in separate places (extension
+guides, weather sites, the Agmarknet portal), and none of it answers a direct
+question like *"Can I spray on my tomatoes tomorrow?"*. That needs the weather
+forecast **and** crop-protection guidance at once.
+
+## How it works
 
 ```
-Frontend (Next.js 14)
-        │
-        ▼
-FastAPI Backend  ──── PostgreSQL (farmer memory)
-        │
-        ▼
-LangGraph ReAct Agent
-        │
-   ┌────┼────┬──────────┐
-   ▼    ▼    ▼          ▼
-  RAG  Weather  Market  Vision
-  Tool   Tool    Tool   Tool
-   │                      │
-ChromaDB              Gemini Flash
-(BGE embeddings)       (free vision)
+Next.js chat UI ──▶ FastAPI ──▶ farmer memory (SQLite by default, PostgreSQL optional)
+                       │
+                       ▼
+             LangGraph ReAct agent (Gemini 2.5 Flash-Lite, tool calling)
+          ┌──────────────┼──────────────┐
+          ▼              ▼              ▼
+      rag_tool      weather_tool    market_tool          + /vision/analyze
+   hybrid retrieval  OpenWeather    data.gov.in            (Gemini vision,
+   over Chroma       forecast +     Agmarknet              leaf photo → diagnosis)
+                     spray rules    prices
 ```
 
-## Free Stack
+1. **Memory.** Each message is scanned with regular expressions for crops, farm
+   area and location. These are saved to the farmer's profile and injected into
+   the agent's system prompt, so later answers use them.
+2. **Agent loop.** The agent node calls Gemini with three bound tools. Any tool
+   calls run in a tool node, and the results go back to the model until it answers.
+3. **Retrieval** (`app/rag/retriever.py`). Dense search (BGE-large embeddings in
+   ChromaDB) and BM25 keyword search each return 20 candidates from the whole
+   knowledge base. The union is reranked by a FlashRank cross-encoder down to 5
+   chunks. The BM25 index is built once and rebuilt only when the collection changes.
+4. **Spray advisory** (`app/tools/weather_tool.py`). Deterministic rules over the
+   next 24 h forecast: rain, wind speed and humidity give SAFE / CAUTION / NOT_SAFE.
+5. **Vision** (`app/vision/disease_detector.py`). An uploaded leaf photo (max 10 MB)
+   is sent to Gemini with a structured prompt that asks for disease, confidence,
+   treatment and prevention.
 
-| Component | Service | Free Tier |
-|---|---|---|
-| LLM + Tool Calling | **Groq** — Llama 3.3 70B | 14,400 req/day |
-| Vision / Disease Detection | **Google Gemini 1.5 Flash** | 1,500 req/day |
-| RAG Embeddings | **BGE-large** (local, sentence-transformers) | Unlimited |
-| Weather + Spray Advisory | **OpenWeather** free tier | 1,000 calls/day |
-| Market Prices | **Agmarknet / data.gov.in** | Unlimited |
-| Vector DB | **ChromaDB** (local Docker) | Unlimited |
-| Database | **PostgreSQL** (local Docker) | Unlimited |
+## Tech stack
 
-## Features
-
-| Feature | Technology |
+| Layer | Used |
 |---|---|
-| Crop Q&A | RAG over ICAR/KVK PDFs · ChromaDB · BGE-large · BM25 hybrid · FlashRank reranker |
-| Disease Detection | Gemini 1.5 Flash multimodal vision (free) |
-| Weather + Spray Advisory | OpenWeather API · autonomous tool calling |
-| Market Prices | Agmarknet / data.gov.in real-time API |
-| Farmer Memory | PostgreSQL · NLP profile extraction · conversation history |
-| Agent Orchestration | LangGraph ReAct (tool-calling loop) |
-| Frontend | Next.js 14 · TailwindCSS · chat UI with disease cards |
-| Deployment | Docker Compose · async FastAPI |
+| Agent | LangGraph, LangChain, Gemini 2.5 Flash-Lite (`langchain-google-genai`) |
+| Retrieval | ChromaDB (embedded), `BAAI/bge-large-en-v1.5`, `rank-bm25`, FlashRank |
+| Backend | FastAPI, SQLAlchemy 2 (async), Alembic, structlog |
+| Database | SQLite (default) or PostgreSQL via `asyncpg` |
+| External APIs | OpenWeather, data.gov.in (Agmarknet), Google Gemini |
+| Frontend | Next.js 15, React 19, Tailwind CSS |
+| Tooling | Docker Compose, pytest, GitHub Actions |
 
-## Quickstart
+## Knowledge base
 
-### 1. Clone & configure
+`backend/data/pdfs/` holds five plain-text crop guides (rice, tomato,
+cotton/wheat, fertiliser/soil, IPM/pesticides). They summarise recommendations
+attributed to ICAR institutes. They are condensed guides, not verbatim official
+publications. `scripts/download_data.py` can fetch public NIPHM PDFs to add more.
 
-```bash
-git clone <repo>
-cd agri-agent
-cp backend/.env.example backend/.env
-# Edit backend/.env — add your 3 free API keys
-```
-
-Required keys in `backend/.env` — **all free**:
-```
-GROQ_API_KEY=gsk_...         # console.groq.com — sign up, get key instantly
-GEMINI_API_KEY=AIza...       # aistudio.google.com → Get API Key
-OPENWEATHER_API_KEY=...      # openweathermap.org → free tier
-DATA_GOV_API_KEY=...         # data.gov.in → register free
-```
-
-### 2. Install dependencies
+A prebuilt Chroma index is committed in `backend/data/chroma_db/` so the app
+works without running ingestion. After changing the guides or the embedding code,
+rebuild it:
 
 ```bash
-bash scripts/setup.sh
+cd backend && python -m app.rag.ingest
 ```
 
-### 3. Download agricultural data
+## Project structure
+
+```
+backend/
+  app/
+    agents/       LangGraph graph and system prompt
+    api/routes/   chat, vision, farmer, weather, market
+    rag/          ingest, embeddings, hybrid retriever, reranker
+    tools/        weather, market and RAG tool wrappers
+    vision/       Gemini leaf-disease detector
+    memory/       profile extraction + conversation persistence
+    models/, db/  SQLAlchemy models and engine
+  migrations/     Alembic
+  tests/
+frontend/src/     Next.js app router UI
+scripts/          setup, dev runner, data download
+docker-compose.yml
+```
+
+## Setup
+
+Prerequisites: Python 3.11+, Node.js 20+. Docker is optional.
 
 ```bash
-python scripts/download_data.py
+cp backend/.env.example backend/.env    # add your API keys
+bash scripts/setup.sh                   # backend venv + frontend npm install
 ```
 
-### 4. Start infrastructure + ingest PDFs
+| Key in `backend/.env` | Needed for | Get one |
+|---|---|---|
+| `GEMINI_API_KEY` | chat agent and vision (required) | aistudio.google.com |
+| `OPENWEATHER_API_KEY` | weather tool | openweathermap.org |
+| `DATA_GOV_API_KEY` | market prices | data.gov.in |
+
+The first chat that uses retrieval downloads the BGE-large and FlashRank models
+(about 1.4 GB) from Hugging Face.
+
+### Run locally (SQLite, no Docker)
 
 ```bash
-docker-compose up -d postgres chromadb
-cd backend
-source .venv/bin/activate
-python -m app.rag.ingest
+cd backend && source .venv/bin/activate && uvicorn app.main:app --reload --port 8000
+cd frontend && npm run dev     # http://localhost:3000
 ```
 
-### 5. Start dev servers
+API docs are served at `http://localhost:8000/docs`.
+
+### Run with Docker Compose (PostgreSQL)
 
 ```bash
-bash scripts/dev.sh
+docker compose up --build
 ```
 
-Open **http://localhost:3000**
+This starts PostgreSQL, the backend (with `DATABASE_URL` pointing at Postgres)
+and the frontend. The compose file also starts a `chromadb` server, which the
+backend does not use yet: retrieval reads the embedded index in
+`backend/data/chroma_db/`.
 
----
+## API
 
-## API Reference
+| Method | Path | Purpose |
+|---|---|---|
+| POST | `/api/v1/chat/` | `{session_id, message}` → agent answer, tool calls, farmer context |
+| GET | `/api/v1/chat/history/{session_id}` | conversation history |
+| POST | `/api/v1/vision/analyze` | leaf image upload → diagnosis |
+| GET | `/api/v1/weather/{location}` | forecast + spray advisory |
+| GET | `/api/v1/market/prices?crop=&state=` | Agmarknet prices |
+| GET / PUT | `/api/v1/farmer/profile...` | read / update the stored profile |
+| GET | `/health` | liveness |
 
-### POST /api/v1/chat/
-```json
-{ "session_id": "uuid", "message": "How do I control aphids on tomatoes?" }
-```
-Returns agent response + tool calls used.
+There is no authentication. A session is identified by a client-generated UUID,
+so don't deploy it publicly as-is.
 
-### POST /api/v1/vision/analyze
-Upload a crop leaf image (JPEG/PNG/WebP). Returns disease diagnosis, treatment, and prevention.
-
-### GET /api/v1/weather/{location}
-Current conditions + 24-hour forecast + spray advisory.
-
-### GET /api/v1/market/prices?crop=tomato&state=Karnataka
-Live mandi prices from Agmarknet.
-
-### GET /api/v1/farmer/profile/{session_id}
-Farmer's stored crop profile and location.
-
----
-
-## Project Structure
-
-```
-agri-agent/
-├── backend/
-│   ├── app/
-│   │   ├── agents/          # LangGraph agent graph
-│   │   ├── api/routes/      # FastAPI routes
-│   │   ├── rag/             # Ingest · embeddings · retriever · reranker
-│   │   ├── tools/           # Weather · Market · RAG tool wrappers
-│   │   ├── vision/          # Claude multimodal disease detector
-│   │   ├── memory/          # Farmer profile + conversation persistence
-│   │   ├── models/          # SQLAlchemy ORM models
-│   │   └── core/            # Config · logging
-│   ├── migrations/          # Alembic schema migrations
-│   ├── tests/               # Pytest unit + integration tests
-│   └── data/pdfs/           # ICAR/KVK knowledge base PDFs
-├── frontend/
-│   └── src/
-│       ├── app/             # Next.js app router pages
-│       ├── components/      # Chat UI · Disease card · Farmer profile
-│       ├── lib/             # API client · session management
-│       └── types/           # TypeScript interfaces
-├── scripts/                 # setup · dev · data download
-└── docker-compose.yml
-```
-
-## Running Tests
+## Tests
 
 ```bash
 cd backend
-source .venv/bin/activate
-pip install pytest pytest-asyncio httpx
-pytest tests/ -v
+pip install -r requirements-dev.txt
+pytest
 ```
 
-## Deployment (Production)
+Covered: profile-extraction patterns, spray-advisory rules, BM25 search and its
+cache, candidate merging, and the health endpoint. The agent loop, the external
+APIs and the vision call aren't covered (they need live keys). CI runs the
+backend tests plus a frontend type-check and production build on every push.
 
-```bash
-docker-compose up --build -d
-```
+## Limitations and next steps
 
-All four services start: `postgres`, `chromadb`, `backend`, `frontend`.
-
----
-
-## Resume Bullet Points
-
-> **AgriAgent — Agentic AI Copilot for Farmers**
-> - Built multi-agent agricultural assistant using LangGraph (ReAct), FastAPI, and Groq-hosted Llama 3.3 70B.
-> - Implemented hybrid RAG (dense BGE-large + BM25 + FlashRank cross-encoder reranking) over ICAR/KVK PDFs with ChromaDB.
-> - Integrated weather (OpenWeather) and market-price (Agmarknet) tools for autonomous decision support via tool calling.
-> - Added multimodal crop disease diagnosis using Google Gemini 1.5 Flash vision API.
-> - Developed persistent farmer memory with NLP-based profile extraction and conversation history in PostgreSQL.
-> - Deployed full stack with Docker Compose: async FastAPI backend + Next.js 14 + TailwindCSS frontend.
+- Profile extraction uses regular expressions (English only, a fixed crop list).
+- No retrieval evaluation set yet, so answer quality isn't measured.
+- The vision diagnosis comes straight from Gemini. No local model is trained or evaluated.
+- Next: an evaluation set for retrieval, authentication, and switching retrieval
+  to the Chroma server when running under Compose.

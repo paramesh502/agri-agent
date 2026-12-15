@@ -1,16 +1,11 @@
 #!/bin/bash
-# Start all services for local development
+# Start the backend (SQLite by default) and frontend for local development.
+# For PostgreSQL, set DATABASE_URL in backend/.env or use docker compose.
 
 set -e
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
 echo "=== AgriAgent Dev Server ==="
-
-# Start infra
-echo "→ Starting Postgres + ChromaDB..."
-docker-compose -f "$ROOT/docker-compose.yml" up -d postgres chromadb
-echo "  Waiting for services to be ready..."
-sleep 5
 
 # Backend
 echo "→ Starting FastAPI backend..."
@@ -33,5 +28,5 @@ echo "   API Docs: http://localhost:8000/docs"
 echo ""
 echo "Press Ctrl+C to stop all services"
 
-trap "kill $BACKEND_PID $FRONTEND_PID 2>/dev/null; docker-compose -f $ROOT/docker-compose.yml stop postgres chromadb" EXIT
+trap "kill $BACKEND_PID $FRONTEND_PID 2>/dev/null" EXIT
 wait
