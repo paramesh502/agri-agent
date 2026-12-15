@@ -1,8 +1,10 @@
 from fastapi import APIRouter, Depends, HTTPException, status
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.db.database import get_db
 from app.agents.agri_agent import run_agent
+from app.core.config import get_settings
+from app.core.logging import get_logger
 from app.memory.farmer_memory import (
     extract_and_save_profile,
     get_farmer_context,
@@ -11,11 +13,13 @@ from app.memory.farmer_memory import (
 )
 
 router = APIRouter(prefix="/chat", tags=["chat"])
+logger = get_logger(__name__)
 
 
 class ChatRequest(BaseModel):
-    session_id: str
-    message: str
+    # 128 matches the farmers.session_id column.
+    session_id: str = Field(..., min_length=1, max_length=128)
+    message: str = Field(..., max_length=2000)
 
 
 class ChatResponse(BaseModel):
@@ -28,6 +32,10 @@ class ChatResponse(BaseModel):
 async def chat(req: ChatRequest, db: AsyncSession = Depends(get_db)):
     if not req.message.strip():
         raise HTTPException(status_code=400, detail="Message cannot be empty")
+    if not get_settings().gemini_api_key:
+        raise HTTPException(
+            status_code=503, detail="GEMINI_API_KEY is not configured on the server."
+        )
 
     # Extract and persist any farm details from user message
     await extract_and_save_profile(req.session_id, req.message, db)
@@ -49,7 +57,11 @@ async def chat(req: ChatRequest, db: AsyncSession = Depends(get_db)):
                 status_code=status.HTTP_429_TOO_MANY_REQUESTS,
                 detail="Gemini API quota exceeded. Please wait a minute and try again, or wait until midnight UTC for the daily quota to reset.",
             )
-        raise HTTPException(status_code=500, detail=f"Agent error: {err[:200]}")
+        # Log the details server-side; don't echo internal errors to the client.
+        logger.exception("agent_failed", session_id=req.session_id)
+        raise HTTPException(
+            status_code=500, detail="The assistant hit an error. Please try again."
+        ) from e
 
     # Save assistant response
     await save_message(
