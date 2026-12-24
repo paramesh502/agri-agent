@@ -1,11 +1,11 @@
 """
-AgriAgent — LangGraph ReAct agent powered by Google Gemini 2.5 Flash — FREE tier.
-Free quota: 1500 requests/day, 15 RPM.
+AgriAgent — LangGraph ReAct agent powered by Google Gemini 2.5 Flash-Lite (free tier).
 Graph: User → agent node ⟷ tool executor → final answer
 """
 from __future__ import annotations
 
 import json
+from functools import lru_cache
 from typing import Annotated, Any, TypedDict, Literal
 
 from langchain_google_genai import ChatGoogleGenerativeAI
@@ -23,13 +23,6 @@ from app.core.logging import get_logger
 logger = get_logger(__name__)
 settings = get_settings()
 
-# Gemini 2.5 Flash — free tier, excellent tool calling + vision
-llm = ChatGoogleGenerativeAI(
-    model="gemini-2.5-flash-lite",
-    google_api_key=settings.gemini_api_key,
-    temperature=0.3,
-    max_output_tokens=2048,
-)
 
 
 # ── State ──────────────────────────────────────────────────────────────────────
@@ -65,7 +58,19 @@ async def rag_tool(question: str, crop: str = "") -> str:
 
 
 TOOLS = [weather_tool, market_tool, rag_tool]
-LLM_WITH_TOOLS = llm.bind_tools(TOOLS)
+
+
+@lru_cache(maxsize=1)
+def get_llm_with_tools():
+    """Build the Gemini client on first use, so the app starts without a key
+    (health checks, tests) and only chat requests need GEMINI_API_KEY."""
+    llm = ChatGoogleGenerativeAI(
+        model="gemini-2.5-flash-lite",  # free tier, tool calling + vision
+        google_api_key=settings.gemini_api_key,
+        temperature=0.3,
+        max_output_tokens=2048,
+    )
+    return llm.bind_tools(TOOLS)
 TOOL_MAP = {t.name: t for t in TOOLS}
 
 
@@ -111,7 +116,7 @@ RULES:
 async def agent_node(state: AgriState) -> AgriState:
     system = SystemMessage(content=build_system_prompt(state.get("farmer_context", {})))
     messages = [system] + state["messages"]
-    response = await LLM_WITH_TOOLS.ainvoke(messages)
+    response = await get_llm_with_tools().ainvoke(messages)
     return {"messages": [response]}
 
 

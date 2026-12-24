@@ -8,6 +8,11 @@ logger = get_logger(__name__)
 # BGE-large: best-in-class open embeddings for retrieval
 MODEL_NAME = "BAAI/bge-large-en-v1.5"
 
+# Per the BGE v1.5 model card, queries get this instruction and passages get none.
+# (Earlier versions put the query instruction on passages and used a non-standard
+# one for queries, so stored vectors must be rebuilt: python -m app.rag.ingest.)
+QUERY_INSTRUCTION = "Represent this sentence for searching relevant passages: "
+
 _model: SentenceTransformer | None = None
 
 
@@ -21,15 +26,11 @@ def get_embedding_model() -> SentenceTransformer:
 
 def embed_texts(texts: List[str]) -> List[List[float]]:
     model = get_embedding_model()
-    # BGE requires this prefix for passage encoding
-    prefixed = [f"Represent this sentence for searching relevant passages: {t}" for t in texts]
-    embeddings = model.encode(prefixed, normalize_embeddings=True, show_progress_bar=False)
+    embeddings = model.encode(texts, normalize_embeddings=True, show_progress_bar=False)
     return embeddings.tolist()
 
 
 def embed_query(query: str) -> List[float]:
     model = get_embedding_model()
-    # BGE query prefix
-    prefixed = f"Represent this question for searching relevant passages: {query}"
-    embedding = model.encode(prefixed, normalize_embeddings=True)
+    embedding = model.encode(QUERY_INSTRUCTION + query, normalize_embeddings=True)
     return embedding.tolist()
